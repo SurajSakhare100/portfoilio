@@ -67,11 +67,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </CardHeader>
 
-      <CardContent className="px-6">
-        <div className="space-y-4">
+      <CardContent className="px-4 pb-4 pt-4 sm:px-5">
+        <div className="space-y-3">
           <div className="flex items-center justify-between gap-4">
             <Link href={project.projectDetailsPageSlug}>
-              <h3 className="text-xl font-semibold leading-tight group-hover:text-primary hover:cursor-pointer">
+              <h3 className="text-base font-semibold leading-snug group-hover:text-primary hover:cursor-pointer">
                 {project.title}
               </h3>
             </Link>
@@ -109,10 +109,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </div>
           </div>
 
-          <p className="text-secondary line-clamp-3">{project.description}</p>
+          <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
 
           <div>
-            <h4 className="text-sm font-medium mb-2 text-secondary">
+            <h4 className="mb-2 text-xs font-medium text-muted-foreground">
               Technologies
             </h4>
             <div className="flex flex-wrap gap-2">

@@ -7,7 +7,7 @@ import React from 'react';
 
 export default function page() {
   return (
-    <Container className="min-h-screen py-12 sm:py-16">
+    <Container className="min-h-screen py-8 sm:py-12">
       <Hero />
       <Experience />
       <Work />

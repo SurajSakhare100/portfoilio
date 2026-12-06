@@ -9,7 +9,6 @@ import Container from '../common/Container';
 import Skill from '../common/Skill';
 import CV from '../svgs/CV';
 import Chat from '../svgs/Chat';
-import { Button } from '../ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 
 const buttonIcons = {
@@ -18,7 +17,7 @@ const buttonIcons = {
 };
 
 export default function Hero() {
-  const { name, title, avatar, skills, description, buttons } = heroConfig;
+  const { name, title, skills, description, buttons } = heroConfig;
 
   const renderDescription = () => {
     const parts = parseTemplate(description.template, skills);
@@ -51,60 +50,59 @@ export default function Hero() {
 
   return (
     <Container className="mx-auto max-w-3xl px-0">
-      {/* Image */}
-      <Image
-        src={avatar}
-        alt="hero"
-        width={100}
-        height={100}
-        className="size-24 rounded-full border border-border bg-card object-cover"
-      />
-
-      {/* Text Area */}
-      <div className="mt-8 flex flex-col gap-2">
-        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-          Hi, I&apos;m {name} — <span className="text-secondary">{title}</span>
-        </h1>
-
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {renderDescription()}
-        </p>
+      <div className="flex items-center gap-4">
+        <Image
+          src="/assets/profile.png"
+          alt={`${name} profile portrait`}
+          width={88}
+          height={88}
+          priority
+          className="size-20 shrink-0 rounded-full border border-border object-cover sm:size-22"
+        />
+        <div className="min-w-0">
+          <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+            Hi, I&apos;m {name}
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground sm:text-base">{title}</p>
+        </div>
       </div>
 
-      {/* Buttons */}
-      <div className="mt-8 flex gap-4">
+      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        {renderDescription()}
+      </p>
+
+      <div className="mt-5 flex flex-wrap items-center gap-2">
         {buttons.map((button, index) => {
           const IconComponent =
             buttonIcons[button.icon as keyof typeof buttonIcons];
           return (
-            <Button
+            <Link
               key={index}
-              variant={button.variant as 'outline' | 'default'}
+              href={button.href}
               className={cn(
-                button.variant === 'outline' &&
-                  'inset-shadow-indigo-500',
-                button.variant === 'default' &&
-                  'inset-shadow-indigo-500',
+                'inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors',
+                button.variant === 'default'
+                  ? 'bg-primary text-primary-foreground hover:opacity-90'
+                  : 'border border-border bg-background text-foreground hover:bg-muted',
               )}
             >
               {IconComponent && <IconComponent />}
-              <Link href={button.href}>{button.text}</Link>
-            </Button>
+              {button.text}
+            </Link>
           );
         })}
       </div>
 
-      {/* Social Links */}
-      <div className="mt-8 flex gap-2">
+      <div className="mt-5 flex items-center gap-3">
         {socialLinks.map((link) => (
           <Tooltip key={link.name} delayDuration={0}>
             <TooltipTrigger asChild>
               <Link
                 href={link.href}
-                key={link.name}
-                className="text-secondary flex items-center gap-2"
+                aria-label={link.name}
+                className="flex size-7 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
               >
-                <span className="size-6">{link.icon}</span>
+                <span className="size-4">{link.icon}</span>
               </Link>
             </TooltipTrigger>
             <TooltipContent>

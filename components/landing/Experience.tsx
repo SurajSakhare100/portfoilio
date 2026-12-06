@@ -9,7 +9,7 @@ import { Button } from '../ui/button';
 
 export default function Experience() {
   return (
-    <Container className="mt-20">
+    <Container className="mt-16 sm:mt-20">
       <SectionHeading subHeading="Featured" heading="Experience" />
       <div className="mt-6 flex flex-col gap-8 divide-y divide-border/70 [&>*]:pb-8 [&>*:last-child]:pb-0">
         {experiences.slice(0, 2).map((experience: Experience) => (

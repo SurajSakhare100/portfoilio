@@ -1,6 +1,6 @@
 import { navbarConfig } from '@/config/Navbar';
+import { heroConfig } from '@/config/Hero';
 import { Link } from 'next-view-transitions';
-import Image from 'next/image';
 import React from 'react';
 
 import Container from './Container';
@@ -8,34 +8,34 @@ import { ThemeToggleButton } from './ThemeSwitch';
 
 export default function Navbar() {
   return (
-    <Container className="sticky top-0 z-20 border-b border-border/70 bg-background/85 py-3 backdrop-blur-xl">
-      <div className="flex items-center justify-between px-1 sm:px-2">
-        <div className="flex items-center gap-4">
-          <Link href="/">
-            <Image
-              className="h-12 w-12 rounded-md border border-gray-200 bg-blue-300 transition-all duration-300 ease-in-out hover:scale-90 dark:bg-yellow-300"
-              src={navbarConfig.logo.src}
-              alt={navbarConfig.logo.alt}
-              width={navbarConfig.logo.width}
-              height={navbarConfig.logo.height}
-            />
+    <header className="sticky top-0 z-20 border-b border-border/70 bg-background/90 backdrop-blur-xl">
+      <Container className="py-2.5">
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="shrink-0 text-sm font-semibold tracking-tight"
+          >
+            {heroConfig.name.split(' ')[0]}
           </Link>
-          <div className="flex items-center justify-center gap-4">
+          <nav aria-label="Main navigation" className="flex items-center gap-3 sm:gap-5">
             {navbarConfig.navItems.map((item) => (
               <Link
-                className="transition-all duration-300 ease-in-out hover:underline hover:decoration-2 hover:underline-offset-4"
+                className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
                 key={item.label}
                 href={item.href}
               >
                 {item.label}
               </Link>
             ))}
-          </div>
+          </nav>
+          <ThemeToggleButton
+            variant="circle"
+            start="top-right"
+            blur
+            className="size-8 shrink-0"
+          />
         </div>
-        <div className="flex items-center gap-4">
-          <ThemeToggleButton variant="circle" start="top-right" blur />
-        </div>
-      </div>
-    </Container>
+      </Container>
+    </header>
   );
 }

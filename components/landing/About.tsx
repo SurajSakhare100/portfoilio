@@ -9,19 +9,19 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 
 export default function About() {
   return (
-    <Container className="mt-20">
+    <Container className="mt-16 sm:mt-20">
       <SectionHeading subHeading="About" heading="Me" />
-      <div className="mt-8 flex flex-col gap-4 md:flex-row">
+      <div className="mt-6 flex items-start gap-4">
         <Image
-          src="/assets/logo.png"
-          alt="About"
+          src="/assets/profile.png"
+          alt="Profile portrait"
           width={100}
           height={100}
-          className="size-60 rounded-xl border border-border bg-card object-cover"
+          className="size-20 shrink-0 rounded-full border border-border object-cover"
         />
         <div className="mt-4">
-          <h3 className="text-2xl font-bold">{about.name}</h3>
-          <p className="text-secondary mt-4 leading-relaxed">
+          <h3 className="text-base font-semibold tracking-tight">{about.name}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {parseBoldText(about.description).map((part) =>
               part.bold ? (
                 <b key={part.key} className="text-primary font-semibold">
@@ -32,7 +32,7 @@ export default function About() {
               ),
             )}
           </p>
-          <p className="text-secondary mt-8 font-bold">Skills</p>
+          <p className="mt-5 text-sm font-medium">Skills</p>
           <div className="flex flex-wrap gap-2">
             {mySkills.map((skill) => (
               <Tooltip key={skill.key}>

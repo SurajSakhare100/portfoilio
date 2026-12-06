@@ -34,9 +34,6 @@ export const useThemeToggle = ({
 
     let styleElement = document.getElementById(styleId) as HTMLStyleElement;
 
-    console.log('style ELement', styleElement);
-    console.log('name', name);
-
     if (!styleElement) {
       styleElement = document.createElement('style');
       styleElement.id = styleId;
@@ -45,11 +42,11 @@ export const useThemeToggle = ({
 
     styleElement.textContent = css;
 
-    console.log('content updated');
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setIsDark(!isDark);
+    const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
+    setIsDark(nextTheme === 'dark');
 
     const animation = createAnimation(variant, start, blur, gifUrl);
 
@@ -58,7 +55,7 @@ export const useThemeToggle = ({
     if (typeof window === 'undefined') return;
 
     const switchTheme = () => {
-      setTheme(theme === 'light' ? 'dark' : 'light');
+      setTheme(nextTheme);
     };
 
     if (!document.startViewTransition) {
@@ -68,14 +65,13 @@ export const useThemeToggle = ({
 
     document.startViewTransition(switchTheme);
   }, [
-    theme,
+    resolvedTheme,
     setTheme,
     variant,
     start,
     blur,
     gifUrl,
     updateStyles,
-    isDark,
     setIsDark,
   ]);
 

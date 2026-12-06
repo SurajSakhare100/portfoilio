@@ -21,9 +21,9 @@ const parseDescription = (text: string): string => {
 
 export function ExperienceCard({ experience }: ExperienceCardProps) {
   return (
-    <div className="flex flex-col gap-4">
-      {/* Company Header */}
-      <div className="flex flex-col gap-2 md:flex-row md:justify-between">
+      <div className="flex flex-col gap-3">
+        {/* Company Header */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         {/* Left Side */}
         <div className="flex items-center gap-4">
           <Image
@@ -37,7 +37,7 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
             <div className="flex items-center gap-2">
               <h3
                 className={cn(
-                  'text-lg font-bold',
+                  'text-base font-semibold tracking-tight',
                   experience.isBlur ? 'blur-[5px]' : 'blur-none',
                 )}
               >
@@ -106,7 +106,7 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
                 </div>
               )}
             </div>
-            <p>{experience.position}</p>
+            <p className="text-sm text-muted-foreground">{experience.position}</p>
           </div>
         </div>
         {/* Right Side */}
@@ -136,7 +136,7 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
       </div>
 
       {/* Description */}
-      <div className="text-secondary flex flex-col">
+        <div className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
         {experience.description.map(
           (description: string, descIndex: number) => (
             <p
