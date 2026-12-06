@@ -50,23 +50,23 @@ export default function Hero() {
   };
 
   return (
-    <Container className="mx-auto max-w-5xl">
+    <Container className="mx-auto max-w-3xl px-0">
       {/* Image */}
       <Image
         src={avatar}
         alt="hero"
         width={100}
         height={100}
-        className="size-24 rounded-full dark:bg-yellow-300 bg-blue-300"
+        className="size-24 rounded-full border border-border bg-card object-cover"
       />
 
       {/* Text Area */}
       <div className="mt-8 flex flex-col gap-2">
-        <h1 className="text-4xl font-bold">
+        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
           Hi, I&apos;m {name} — <span className="text-secondary">{title}</span>
         </h1>
 
-        <p className="mt-4 text-base md:text-lg leading-relaxed md:leading-[2.1] text-neutral-500">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           {renderDescription()}
         </p>
       </div>

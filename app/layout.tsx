@@ -18,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <ViewTransitions>
-      <html lang="en" suppressHydrationWarning>
+      <html lang="en" className="bg-background" suppressHydrationWarning>
         <body className={`font-hanken-grotesk antialiased`}>
           <ThemeProvider
             attribute="class"

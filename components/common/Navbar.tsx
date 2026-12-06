@@ -8,8 +8,8 @@ import { ThemeToggleButton } from './ThemeSwitch';
 
 export default function Navbar() {
   return (
-    <Container className="sticky top-0 z-20 rounded-md py-4 backdrop-blur-sm">
-      <div className="flex items-center justify-between px-6">
+    <Container className="sticky top-0 z-20 border-b border-border/70 bg-background/85 py-3 backdrop-blur-xl">
+      <div className="flex items-center justify-between px-1 sm:px-2">
         <div className="flex items-center gap-4">
           <Link href="/">
             <Image

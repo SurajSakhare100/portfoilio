@@ -31,7 +31,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const [dialogOpen, setDialogOpen] = useState<boolean>(false);
 
   return (
-    <Card className="group h-full w-full overflow-hidden transition-all p-0 border-gray-100 dark:border-gray-800 shadow-none">
+    <Card className="group h-full w-full overflow-hidden rounded-xl border-border/80 bg-card p-0 shadow-none transition-colors hover:border-foreground/25">
       <CardHeader className="p-0">
         <div className="group relative aspect-video overflow-hidden">
           <Image
