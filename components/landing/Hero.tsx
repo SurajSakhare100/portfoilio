@@ -49,29 +49,39 @@ export default function Hero() {
   };
 
   return (
-    <Container className="mx-auto max-w-3xl px-0">
-      <div className="flex items-center gap-4">
+    <Container className="mx-auto max-w-2xl px-0">
+      <div className="relative aspect-[4/1] min-h-16 overflow-hidden rounded-md border border-border/70 bg-muted">
+        <Image
+          src="/assets/portfolio-cover.png"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 672px) 100vw, 672px"
+          className="object-cover"
+        />
+      </div>
+
+      <div className="relative z-10 -mt-6 flex items-end">
         <Image
           src="/assets/profile.png"
           alt={`${name} profile portrait`}
-          width={88}
-          height={88}
+          width={64}
+          height={64}
           priority
-          className="size-20 shrink-0 rounded-full border border-border object-cover sm:size-22"
+          className="size-14 shrink-0 rounded-full border-2 border-background object-cover ring-1 ring-border/70"
         />
-        <div className="min-w-0">
-          <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Hi, I&apos;m {name}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground sm:text-base">{title}</p>
-        </div>
       </div>
 
-      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+      <h1 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+        Hi, I&apos;m {name}
+      </h1>
+      <p className="mt-0.5 text-sm text-muted-foreground">{title}</p>
+
+      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         {renderDescription()}
       </p>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         {buttons.map((button, index) => {
           const IconComponent =
             buttonIcons[button.icon as keyof typeof buttonIcons];
@@ -80,7 +90,7 @@ export default function Hero() {
               key={index}
               href={button.href}
               className={cn(
-                'inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors',
+                'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium transition-colors',
                 button.variant === 'default'
                   ? 'bg-primary text-primary-foreground hover:opacity-90'
                   : 'border border-border bg-background text-foreground hover:bg-muted',
@@ -93,7 +103,7 @@ export default function Hero() {
         })}
       </div>
 
-      <div className="mt-5 flex items-center gap-3">
+      <div className="mt-3 flex items-center gap-2">
         {socialLinks.map((link) => (
           <Tooltip key={link.name} delayDuration={0}>
             <TooltipTrigger asChild>
