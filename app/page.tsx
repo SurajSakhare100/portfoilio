@@ -132,46 +132,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-4 space-y-2.5 text-[15px] leading-[1.6] text-ink-secondary">
-              <p className="text-pretty">
-                Final-year B.E. IT (Honours in Data Science) student and former Software Engineering Intern at{' '}
-                <span className="inline-flex items-center gap-1.5 rounded border border-hairline bg-muted px-1.5 py-0.5 text-[13px] font-medium text-ink">
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[3px] bg-[#121212]"
-                  >
-                    <Image
-                      src="/images/frick-logo.png"
-                      alt=""
-                      width={16}
-                      height={16}
-                      className="h-full w-full object-contain"
-                    />
-                  </span>
-                  FRICK
-                </span>{' '}
-                and Open Source Contributor at{' '}
-                <span className="inline-flex items-center gap-1.5 rounded border border-hairline bg-muted px-1.5 py-0.5 text-[13px] font-medium text-ink">
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[3px] bg-white p-[1px]"
-                  >
-                    <Image
-                      src="/images/gssoc-logo.png"
-                      alt=""
-                      width={16}
-                      height={16}
-                      className="h-full w-full object-contain"
-                    />
-                  </span>
-                  GSSoC
-                </span>
-                .
-              </p>
-              <p className="text-pretty">
-                I design and ship production AI systems—low-latency RAG pipelines, multi-LLM routing, and agentic tool-calling workflows built with Python, FastAPI, LangGraph, and TypeScript.
-              </p>
-            </div>
+            <div className="mt-4 space-y-2.5 text-[15px] leading-[1.6] text-ink-secondary">  <p className="text-pretty">     I build and ship AI systems, including low-latency RAG pipelines, multi-LLM routing, and agentic workflows using Python, FastAPI, LangGraph, and TypeScript.   </p>   <p className="text-pretty">     Former Software Engineering Intern at{' '}   <span className="inline-flex items-center gap-1.5 rounded border border-hairline bg-muted px-1.5 py-0.5 text-[13px] font-medium text-ink">  <span aria-hidden="true" className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[3px] bg-[#121212]">         <Image src="/images/frick-logo.png" alt="" width={16} height={16} className="h-full w-full object-contain" />       </span>       FRICK     </span>{' '}     and Open Source Contributor at{' '}     <span className="inline-flex items-center gap-1.5 rounded border border-hairline bg-muted px-1.5 py-0.5 text-[13px] font-medium text-ink">  <span aria-hidden="true" className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[3px] bg-white p-[1px]">    <Image src="/images/gssoc-logo.png" alt="" width={16} height={16} className="h-full w-full object-contain" />   </span>       GSSoC     </span>. </p>   <p className="text-pretty">     Final-year B.E. IT student with an Honours in Data Science. </p> </div>
+
           </div>
         </MarginSection>
 
