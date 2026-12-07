@@ -1,0 +1,32 @@
+{
+  "name": "sanika-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal product and design portfolio for Sanika Sakhare, Aspiring Associate Product Manager.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@fontsource/sacramento": "^5.3.1",
+    "lucide-react": "^0.469.0",
+    "motion": "^12.4.7",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
