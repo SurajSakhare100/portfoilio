@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { projects } from '@/data/projects';
-import { designNotes } from '@/data/notes';
+import { engineeringNotes } from '@/data/notes';
 import { SITE_URL } from '@/data/seo';
 
 const LAST_MODIFIED = new Date('2026-12-07');
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  const noteRoutes: MetadataRoute.Sitemap = designNotes.map((note) => ({
+  const noteRoutes: MetadataRoute.Sitemap = engineeringNotes.map((note) => ({
     url: `${SITE_URL}/notes/${note.slug}`,
     lastModified: LAST_MODIFIED,
     changeFrequency: 'monthly',

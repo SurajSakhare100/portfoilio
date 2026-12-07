@@ -6,20 +6,11 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { projects } from '@/data/projects';
-import { designNotes } from '@/data/notes';
-import { ToolSvgIcon } from '@/components/icons/TechIcons';
-import type { ToolIconId } from '@/data/profile';
+import { engineeringNotes } from '@/data/notes';
+import { skillNameMap } from '@/data/profile';
+import { GitHubSvg, SkillSvgIcon } from '@/components/icons/TechIcons';
 
 type Tab = 'projects' | 'notes';
-
-const toolNames: Record<ToolIconId, string> = {
-  figma: 'Figma',
-  framer: 'Framer',
-  webflow: 'Webflow',
-  miro: 'Miro',
-  notion: 'Notion',
-  canva: 'Canva',
-};
 
 export function WorkTabs() {
   const [tab, setTab] = useState<Tab>('projects');
@@ -64,7 +55,7 @@ export function WorkTabs() {
         </div>
 
         <span className="text-[12px] text-ink-tertiary">
-          UI concepts · Designed in Figma
+          AI Systems &amp; Engineering
         </span>
       </div>
 
@@ -78,30 +69,22 @@ export function WorkTabs() {
             transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
             className="grid gap-4 sm:grid-cols-2"
           >
-            {projects.map((project, idx) => (
+            {projects.map((project) => (
               <motion.article
                 key={project.slug}
                 whileHover={shouldReduceMotion ? undefined : { y: -3 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                className={`group flex flex-col overflow-hidden rounded-xl border border-hairline bg-surface ${
-                  idx === 0 ? 'sm:col-span-2' : ''
-                }`}
+                className="group flex flex-col overflow-hidden rounded-xl border border-hairline bg-surface"
               >
                 <Link
                   href={`/work/${project.slug}`}
-                  className={`relative block overflow-hidden border-b border-hairline bg-muted ${
-                    idx === 0 ? 'aspect-[16/9]' : 'aspect-[16/10]'
-                  }`}
+                  className="relative block aspect-[16/10] overflow-hidden border-b border-hairline bg-muted"
                 >
                   <Image
                     src={project.imageUrl}
                     alt={project.imageAlt}
                     fill
-                    sizes={
-                      idx === 0
-                        ? '(max-width: 720px) 100vw, 680px'
-                        : '(max-width: 640px) 100vw, 330px'
-                    }
+                    sizes="(max-width: 640px) 100vw, 330px"
                     className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
                   <div
@@ -133,7 +116,7 @@ export function WorkTabs() {
                         href={`/work/${project.slug}`}
                         className="hover:underline"
                       >
-                        {project.title}
+                        {project.title} – {project.subtitle}
                       </Link>
                     </h3>
 
@@ -147,8 +130,8 @@ export function WorkTabs() {
                           key={toolId}
                           className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-ink-secondary"
                         >
-                          <ToolSvgIcon id={toolId} className="h-3.5 w-3.5" />
-                          <span>{toolNames[toolId]}</span>
+                          <SkillSvgIcon id={toolId} className="h-3.5 w-3.5 shrink-0" />
+                          <span>{skillNameMap[toolId]}</span>
                         </span>
                       ))}
                     </div>
@@ -159,7 +142,7 @@ export function WorkTabs() {
                       href={`/work/${project.slug}`}
                       className="pressable inline-flex items-center gap-1 text-xs font-semibold text-ink hover:text-ink-secondary"
                     >
-                      <span>Project details</span>
+                      <span>Architecture &amp; details</span>
                       <ArrowUpRight
                         className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         strokeWidth={1.75}
@@ -167,17 +150,31 @@ export function WorkTabs() {
                       />
                     </Link>
 
-                    {project.figmaUrl ? (
-                      <a
-                        href={project.figmaUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pressable inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-ink"
-                      >
-                        <span>View in Figma</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      </a>
-                    ) : null}
+                    <div className="flex items-center gap-3">
+                      {project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pressable inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-ink"
+                        >
+                          <span>Live</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        </a>
+                      ) : null}
+
+                      {project.githubUrl ? (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pressable inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-ink"
+                        >
+                          <GitHubSvg className="h-3.5 w-3.5" />
+                          <span>GitHub</span>
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               </motion.article>
@@ -192,7 +189,7 @@ export function WorkTabs() {
             transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
             className="divide-y divide-hairline rounded-xl border border-hairline bg-surface"
           >
-            {designNotes.map((note) => (
+            {engineeringNotes.map((note) => (
               <Link
                 key={note.slug}
                 href={`/notes/${note.slug}`}

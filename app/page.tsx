@@ -1,6 +1,10 @@
 import Image from 'next/image';
-import { GraduationCap } from 'lucide-react';
-import { profile, designCapabilities, toolItems } from '@/data/profile';
+import { Award, BadgeCheck, GraduationCap } from 'lucide-react';
+import {
+  coreCsSubjects,
+  profile,
+  skillCategories,
+} from '@/data/profile';
 import { SEO_PROFILE_IMAGE, SITE_URL } from '@/data/seo';
 import { HeroSocials } from '@/components/HeroSocials';
 import { WorkTabs } from '@/components/WorkTabs';
@@ -10,8 +14,17 @@ import { MarginSection } from '@/components/MarginAnnotation';
 export default function HomePage() {
   const sameAsLinks = [
     profile.links.linkedinUrl,
-    profile.links.behanceUrl,
+    profile.links.githubUrl,
+    profile.links.xUrl,
+    profile.links.mediumUrl,
+    profile.links.pinterestUrl,
+    profile.links.leetcodeUrl,
   ].filter((url): url is string => Boolean(url));
+
+  const allSkillNames = [
+    ...skillCategories.flatMap((category) => category.items.map((item) => item.name)),
+    ...coreCsSubjects,
+  ];
 
   const personJsonLd = {
     '@context': 'https://schema.org',
@@ -21,7 +34,7 @@ export default function HomePage() {
       name: profile.name,
       jobTitle: profile.positioning,
       description:
-        'UI/UX Designer based in Pune, India with internship experience at work’struly and a B.Com degree.',
+        'AI Engineer based in Pune, India. B.E. IT (Honours in Data Science) student building low-latency RAG pipelines, multi-LLM orchestration, and agentic AI applications.',
       url: SITE_URL,
       image: `${SITE_URL}${SEO_PROFILE_IMAGE}`,
       email: `mailto:${profile.email}`,
@@ -37,12 +50,9 @@ export default function HomePage() {
       },
       worksFor: {
         '@type': 'Organization',
-        name: 'work’struly',
+        name: 'FRICK',
       },
-      knowsAbout: [
-        ...designCapabilities,
-        ...toolItems.map((tool) => tool.name),
-      ],
+      knowsAbout: allSkillNames,
       sameAs: sameAsLinks,
     },
   };
@@ -54,10 +64,10 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <div className="mx-auto max-w-[720px] md:border-x md:border-hairline bg-canvas">
-        {/* Hero: X-style Cover Banner + Overlapping Avatar + Short Bio */}
+        {/* Hero: Cover Banner + Overlapping Avatar + Short Bio */}
         <MarginSection
           id="home"
-          label="follow me"
+          label="say hello"
           side="right"
           topClass="top-44"
           enterDelay={0.38}
@@ -65,7 +75,7 @@ export default function HomePage() {
           <div className="relative h-36 sm:h-44 w-full overflow-hidden border-b border-hairline bg-muted">
             <Image
               src={profile.bannerDarkUrl}
-              alt="Moonlit night clouds cover banner"
+              alt="Dark moonlit clouds and tree silhouettes cover banner"
               fill
               sizes="(max-width: 720px) 100vw, 720px"
               priority
@@ -124,26 +134,42 @@ export default function HomePage() {
 
             <div className="mt-4 space-y-2.5 text-[15px] leading-[1.6] text-ink-secondary">
               <p className="text-pretty">
-                I’m a UI/UX designer with internship experience at{' '}
+                Final-year B.E. IT (Honours in Data Science) student and former Software Engineering Intern at{' '}
                 <span className="inline-flex items-center gap-1.5 rounded border border-hairline bg-muted px-1.5 py-0.5 text-[13px] font-medium text-ink">
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[3px] bg-white p-[1px]"
+                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[3px] bg-[#121212]"
                   >
                     <Image
-                      src="/images/workstruly-logo.png"
+                      src="/images/frick-logo.png"
                       alt=""
                       width={16}
                       height={16}
                       className="h-full w-full object-contain"
                     />
                   </span>
-                  work’struly
+                  FRICK
                 </span>{' '}
-                and a B.Com degree. I learn how people work, then design clear, intuitive interfaces that make the next step obvious.
+                and Open Source Contributor at{' '}
+                <span className="inline-flex items-center gap-1.5 rounded border border-hairline bg-muted px-1.5 py-0.5 text-[13px] font-medium text-ink">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[3px] bg-white p-[1px]"
+                  >
+                    <Image
+                      src="/images/gssoc-logo.png"
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                  GSSoC
+                </span>
+                .
               </p>
               <p className="text-pretty">
-                Focused on typography, information hierarchy, reusable Figma component systems, and thoughtful user flows.
+                I design and ship production AI systems—low-latency RAG pipelines, multi-LLM routing, and agentic tool-calling workflows built with Python, FastAPI, LangGraph, and TypeScript.
               </p>
             </div>
           </div>
@@ -169,10 +195,10 @@ export default function HomePage() {
               <div key={exp.company} className="relative pl-10">
                 <span
                   aria-hidden="true"
-                  className="absolute top-0.5 left-0 flex h-7 w-7 items-center justify-center overflow-hidden rounded-md border border-hairline bg-white p-0.5"
+                  className={`absolute top-0.5 left-0 flex h-7 w-7 items-center justify-center overflow-hidden rounded-md border border-hairline ${exp.logoClassName}`}
                 >
                   <Image
-                    src="/images/workstruly-logo.png"
+                    src={exp.logoUrl}
                     alt=""
                     width={24}
                     height={24}
@@ -185,7 +211,9 @@ export default function HomePage() {
                     <h3 className="text-sm font-semibold text-ink uppercase tracking-[0.02em]">
                       {exp.role}
                     </h3>
-                    <p className="text-[13px] text-ink-secondary">{exp.company}</p>
+                    <p className="text-[13px] text-ink-secondary">
+                      {exp.company} · {exp.location}
+                    </p>
                   </div>
                   <span className="font-mono text-xs text-ink-tertiary tabular-nums">
                     {exp.period}
@@ -246,19 +274,82 @@ export default function HomePage() {
 
         <div className="hatch-divider" aria-hidden="true" />
 
-        {/* Skills & Design Tools */}
+        {/* Technical Skills */}
         <MarginSection
           id="skills"
-          label="design tools"
+          label="tech stack"
           side="left"
           topClass="top-9"
           enterDelay={0.22}
           className="px-5 py-9 sm:px-6 space-y-4"
         >
           <h2 className="text-xs font-semibold tracking-[0.08em] text-ink-tertiary uppercase">
-            Design Tools &amp; Skills
+            Technical Skills
           </h2>
           <SkillsMatrix />
+        </MarginSection>
+
+        <div className="hatch-divider" aria-hidden="true" />
+
+        {/* Achievements & Certifications */}
+        <MarginSection
+          id="achievements"
+          label="milestones"
+          side="right"
+          topClass="top-9"
+          enterDelay={0.22}
+          className="px-5 py-9 sm:px-6 space-y-6"
+        >
+          <div className="space-y-3">
+            <h2 className="text-xs font-semibold tracking-[0.08em] text-ink-tertiary uppercase">
+              Achievements
+            </h2>
+            <ul className="divide-y divide-hairline rounded-xl border border-hairline bg-surface">
+              {profile.achievements.map((item) => (
+                <li key={item.title} className="flex items-start gap-3 p-4">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-500"
+                  >
+                    <Award className="h-3.5 w-3.5" strokeWidth={1.85} />
+                  </span>
+                  <div className="space-y-0.5">
+                    <p className="text-[13px] font-semibold text-ink">{item.title}</p>
+                    <p className="text-[13px] text-ink-secondary text-pretty">
+                      {item.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="text-xs font-semibold tracking-[0.08em] text-ink-tertiary uppercase">
+              Certifications
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {profile.certifications.map((cert) => (
+                <div
+                  key={cert.name}
+                  className="flex items-start gap-3 rounded-xl border border-hairline bg-surface p-4"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent-tint text-accent"
+                  >
+                    <BadgeCheck className="h-3.5 w-3.5" strokeWidth={1.85} />
+                  </span>
+                  <div>
+                    <p className="text-[13px] font-semibold text-ink leading-snug">
+                      {cert.name}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-tertiary">{cert.issuer}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </MarginSection>
       </div>
     </div>

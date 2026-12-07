@@ -1,4 +1,4 @@
-# Design System — `sanika-portfolio`
+# Design System — `suraj-portfolio`
 
 ## 1. Visual Direction & Layout
 

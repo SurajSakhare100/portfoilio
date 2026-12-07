@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { getNoteBySlug, designNotes } from '@/data/notes';
+import { getNoteBySlug, engineeringNotes } from '@/data/notes';
+import { profile } from '@/data/profile';
 import { SEO_PROFILE_IMAGE, SITE_URL } from '@/data/seo';
 
 export async function generateStaticParams() {
-  return designNotes.map((note) => ({
+  return engineeringNotes.map((note) => ({
     slug: note.slug,
   }));
 }
@@ -28,20 +29,20 @@ export async function generateMetadata({
     openGraph: {
       type: 'article',
       url: `${SITE_URL}/notes/${note.slug}`,
-      title: `${note.title} — Sanika Sakhare`,
+      title: `${note.title} — ${profile.shortName}`,
       description: note.excerpt,
       images: [
         {
           url: SEO_PROFILE_IMAGE,
           width: 800,
           height: 800,
-          alt: 'Sanika Sakhare — UI/UX Designer',
+          alt: `${profile.name} — ${profile.positioning}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${note.title} — Sanika Sakhare`,
+      title: `${note.title} — ${profile.shortName}`,
       description: note.excerpt,
       images: [SEO_PROFILE_IMAGE],
     },
@@ -58,8 +59,8 @@ export default async function NotePage({
     notFound();
   }
 
-  const currentIndex = designNotes.findIndex((n) => n.slug === note.slug);
-  const nextNote = designNotes[(currentIndex + 1) % designNotes.length];
+  const currentIndex = engineeringNotes.findIndex((n) => n.slug === note.slug);
+  const nextNote = engineeringNotes[(currentIndex + 1) % engineeringNotes.length];
 
   return (
     <article className="mx-auto max-w-[720px] px-5 py-10 sm:px-6 md:border-x md:border-hairline">

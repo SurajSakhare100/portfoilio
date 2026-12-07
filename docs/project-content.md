@@ -1,40 +1,54 @@
-# Project Content & Truthfulness Log — `sanika-portfolio`
+# Project Content & Truthfulness Log — `suraj-portfolio`
 
-This document records verified details for **Sanika Sakhare’s** UI/UX Designer portfolio.
+This document records verified details from **Suraj Sakhare’s** resume, `surajx.in`, and uploaded assets.
 
 ---
 
-## 1. Profile & Experience
+## 1. Profile, Education & Experience
 
-- **Name:** Sanika Sakhare
-- **Positioning:** UI/UX Designer
+- **Name:** Suraj Sakhare
+- **Positioning:** Full-Stack & AI Engineer
 - **Location:** Pune, India
-- **Email:** `sakharesanika25@gmail.com`
-- **Experience:**
-  - **UI/UX Design Intern** at **work’struly** (`Jan 2026 – Aug 2026`)
-    - Designed user interfaces for ERP modules supporting core business operations and workflows.
-    - Conducted user interviews and usability research to translate user pain points into clear flows.
-    - Built reusable Figma components, wireframes, and interactive prototypes.
+- **Email:** `sakharesuraj10@gmail.com`
+- **GitHub:** `https://github.com/SurajSakhare100`
 - **Education:**
-  - **Bachelor of Commerce (B.Com)** — Modern College of Commerce and Computer Studies, Nigdi (`2023 – 2026`, `CGPA: 7.9/10`)
+  - **B.E. in Information Technology (Honours in Data Science)** — P.E.S. Modern College of Engineering, Pune (`Nov 2022 – Jun 2026`, `CGPA: 8.69 / 10`)
+- **Experience:**
+  - **Software Engineering Intern** at **FRICK** (`Jun 2025 – Feb 2026`, `Remote, India`)
+    - Developed scalable end-to-end features for a multi-vendor e-commerce platform (multi-tenant).
+    - Implemented Role-Based Access Control (RBAC) to enforce permissions across admin roles, securing store data, dashboard features, and administrative actions.
+    - Built CMS-driven websites with React.js and Sanity CMS, reducing deployment time by 70%.
+  - **Open Source Contributor** at **GirlScript Summer of Code (GSSoC)** (`Oct 2024 – Nov 2024`, `Remote`)
+    - Built reusable React.js components for open-source projects, improving UI consistency.
+    - Built RESTful APIs; delivered 10+ enhancements and submitted 8+ pull requests.
 
 ---
 
 ## 2. Selected Projects
 
-1. **Studio Agency** (`2026` · `WEB DESIGN · FIGMA`)
-   - Personal concept for a creative agency website focused on typography, layout, and clear navigation.
-2. **Stride** (`2025` · `MOBILE APP · FIGMA`)
-   - Designed 20+ mobile screens for product discovery, browsing, and shopping, with reusable Figma components and an interactive prototype.
-3. **Air Travel** (`2025` · `WEB EXPERIENCE · FIGMA`)
-   - Responsive flight-booking homepage concept focused on useful information hierarchy, intuitive navigation, and visual balance.
-   - Live Figma link: `https://www.figma.com/design/XIe4Odty1t9Ey11F7mFmyi/airtravel?node-id=0-1&p=f&t=YVJ9K3sg1kJ0ipnR-0`
+1. **Kivo – AI Full-Stack Web Builder** (`https://kivo.surajx.in`, `https://github.com/SurajSakhare100/Kivo`)
+2. **Oryn – AI Answer Engine** (`https://oryn.surajx.in`, `https://github.com/SurajSakhare100/oryn`)
+3. **Invo – Enterprise Invoice Management** (`https://www.invo.surajx.in`, `https://github.com/SurajSakhare100/invo`)
+4. **Habit Pulse – Habit Tracker SaaS** (`https://habitpulse.surajx.in`, `https://github.com/SurajSakhare100/habit-pulse`)
 
 ---
 
-## 3. Links & Temporary Stock Photography
+## 3. Achievements & Certifications
 
-- **Social Profiles:** LinkedIn (`https://www.linkedin.com/in/sanikasakhare/`) and Behance (`https://www.behance.net/sanikasakhare/projects`) wired in `data/profile.ts`.
-- **Figma Project Links:** Live Figma URLs for Studio Agency, Stride, and Air Travel wired in `data/projects.ts`.
-- **Project & Company Visuals:** Stored locally under `public/images/` (`workstruly-logo.png`, `studio-x.jpg`, `stride.jpg`, `air-travel.jpg`).
-- **Profile & Theme Banners:** Stored locally under `public/images/` (`profile-avatar.jpg`, `banner-dark.jpg` for dark mode, and `banner-light.jpg` for light mode).
+- **Execute 4.0 Hackathon:** Finalist (Top 10 of 350+ teams) for a real-time NLP-based sentiment analysis solution.
+- **DSA & Competitive Coding:** Solved 250+ Data Structures and Algorithms problems; LeetCode rating of 1600+.
+- **Certifications:**
+  - `Introduction to LangChain Python` — LangChain Academy
+  - `RAG for Enhanced AI Outputs` — IBM
+  - `Introduction to Large Language Models` — Google Cloud Skills Boost
+  - `The Complete Full-Stack Web Development Bootcamp` — Udemy
+  - `MongoDB Node.js Developer Path` — MongoDB
+
+---
+
+## 4. Visual Assets (`public/images/`)
+
+- `suraj-avatar.jpg` (portrait)
+- `banner-dark.jpg` (dark cover banner) & `banner-light.jpg` (light cover banner)
+- `frick-logo.png` & `gssoc-logo.png`
+- `kivo-preview.png`, `oryn-preview.jpg`, `invo-preview.jpg`, `habitpulse-preview.jpg`

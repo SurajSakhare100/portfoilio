@@ -5,12 +5,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { profile } from '@/data/profile';
 
 const navLinks = [
   { href: '/#experience', label: 'Experience' },
   { href: '/#work', label: 'Projects' },
   { href: '/#skills', label: 'Skills' },
-  { href: '/#footer', label: 'Contact' },
+  { href: '/#home', label: 'Contact' },
 ];
 
 export function Navbar() {
@@ -36,15 +37,15 @@ export function Navbar() {
         >
           <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-md border border-hairline bg-muted">
             <Image
-              src="/images/profile-avatar.jpg"
-              alt="Sanika Sakhare logo"
+              src={profile.avatarUrl}
+              alt={`${profile.shortName} avatar`}
               fill
               sizes="24px"
               priority
               className="object-cover"
             />
           </span>
-          <span>Sanika Sakhare</span>
+          <span>{profile.shortName}</span>
         </Link>
 
         <div className="flex items-center gap-2">

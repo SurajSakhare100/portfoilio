@@ -4,7 +4,7 @@ export interface NoteSection {
   bullets?: string[];
 }
 
-export interface DesignNote {
+export interface EngineeringNote {
   slug: string;
   title: string;
   readTime: string;
@@ -16,160 +16,138 @@ export interface DesignNote {
   takeaway: string;
 }
 
-export const designNotes: DesignNote[] = [
+export const engineeringNotes: EngineeringNote[] = [
   {
-    slug: 'typography-and-hierarchy',
-    title: 'Why Typography and Spacing Solve Half of UI Clutter',
-    readTime: '4 min read',
-    topic: 'UI Craft',
-    published: '2026',
-    excerpt:
-      'Before adding extra cards, borders, or badges, clear typographic scale and intentional spacing usually make the next step obvious.',
-    intro:
-      'When a screen feels crowded, the first instinct is often to draw more boxes around things—a border here, a tinted background there, another pill badge to separate metadata. In practice, adding containers usually adds more visual noise. Most layout clarity comes from how type size, weight, contrast, and whitespace guide the eye.',
-    sections: [
-      {
-        heading: '1. Let contrast and scale do the grouping',
-        paragraphs: [
-          'During my internship designing ERP modules at work’struly, operational screens naturally carried dense records—dates, statuses, quantities, and action buttons sitting side by side. Early drafts felt heavy whenever every field sat inside its own bordered tile.',
-          'Once I shifted to a tighter typographic hierarchy—pairing strong primary titles with muted secondary metadata and generous vertical gaps between unrelated groups—the exact same information became faster to scan without removing a single data point.',
-        ],
-        bullets: [
-          'Reserve bold weights and high-contrast ink for primary titles and decisions.',
-          'Step secondary metadata down in both contrast and size instead of wrapping it in extra borders.',
-          'Leave more space above a section heading than below it so every title visibly belongs to its own content.',
-        ],
-      },
-      {
-        heading: '2. Lesson from Studio X: breathing room is structural',
-        paragraphs: [
-          'While designing Studio X, I wanted the creative agency layout to feel confident without relying on loud decorative graphics. Using a calm type scale paired with deliberate margins turned whitespace into structure.',
-          'Good spacing is never empty dead space—it tells the reader where one thought ends and the next begins, allowing each headline and navigation item to stand on its own.',
-        ],
-      },
-      {
-        heading: '3. Practical checklist before adding another border',
-        paragraphs: [
-          'Whenever a layout still looks busy in Figma, I run a quick reduction pass before adjusting colours or adding icons:',
-        ],
-        bullets: [
-          'Can two adjacent text styles merge into one consistent scale step?',
-          'Can a bordered card be replaced by a simple 1px hairline or clean vertical spacing?',
-          'Are body paragraphs capped at a comfortable reading width (around 60–68 characters)?',
-        ],
-      },
-    ],
-    takeaway:
-      'Strong typographic hierarchy and disciplined spacing remove the need for heavy visual chrome.',
-  },
-  {
-    slug: 'reusable-figma-components',
-    title: 'Designing 20+ Mobile Screens Smoothly With Reusable Figma Components',
+    slug: 'multi-llm-routing-and-rag',
+    title: 'Multi-LLM Routing and Query Rewriting in RAG Pipelines',
     readTime: '5 min read',
-    topic: 'Design Systems',
+    topic: 'AI / RAG',
     published: '2025',
     excerpt:
-      'Lessons from building Stride: setting up Auto Layout variants, spacing tokens, and component states early turns multi-screen iteration into a clean system.',
+      'Lessons from building Oryn: routing queries to the right model, running concurrent web retrieval, and cutting average response time by 30%.',
     intro:
-      'Designing one hero screen in Figma is straightforward. Keeping more than twenty connected mobile screens visually consistent—across discovery feeds, filters, product details, size selectors, and checkout—is where structure decides whether iteration feels effortless or fragile.',
+      'Not every step in an answer engine needs the heaviest reasoning model. Sending query rewriting, follow-up generation, and final citation synthesis to the same endpoint wastes latency and compute. Oryn separates these stages with explicit multi-LLM routing.',
     sections: [
       {
-        heading: '1. Build the repeating atoms before the full flows',
+        heading: '1. Match model capability to pipeline stage',
         paragraphs: [
-          'While working on Stride, an online clothing store app spanning 20+ screens, I started by identifying every element that would repeat across journeys: navigation headers, bottom tab bars, product cards, price badges, size chips, and primary CTA buttons.',
-          'Setting these up as proper Figma components with Auto Layout constraints meant that updating padding, corner radius, or typography once updated every single screen across the prototype automatically.',
+          'Before retrieving sources, raw user queries often need normalization or contextual rewriting using prior conversation turns. Routing lightweight rewriting and follow-up tasks to faster models while reserving stronger synthesis models for final cited answers cut Oryn’s average response time by 30%.',
         ],
         bullets: [
-          'Standardise button heights (minimum 44px touch targets) and internal padding early.',
-          'Use Auto Layout fill and hug rules so cards adapt smoothly to long product names.',
-          'Name layers clearly so handoff and future edits stay predictable.',
+          'Rewrite ambiguous queries before dispatching web retrieval calls.',
+          'Run web fetches and document parsing concurrently instead of sequentially.',
+          'Attach source URLs and chunk indices early so citations remain verifiable.',
         ],
       },
       {
-        heading: '2. Design states, not just the happy path',
+        heading: '2. Grounding answers with source citations',
         paragraphs: [
-          'A static screen only shows what happens when everything fits perfectly. Building component variants for default, pressed, selected, disabled, and empty states forced me to think through real interaction behaviour inside the prototype.',
-          'For example, in Stride’s size selector and bag screens, clear visual contrast between unselected, active, and out-of-stock states eliminated guesswork during interactive prototype walkthroughs.',
-        ],
-      },
-      {
-        heading: '3. Prototypes test flow pacing, not just visuals',
-        paragraphs: [
-          'Linking all 20+ frames into an interactive Figma prototype revealed small friction points—like needing an extra tap to switch sizes or confirm bag additions—that were invisible when inspecting frames side by side in isolation.',
+          'Concurrent retrieval gathers multiple perspectives quickly, but synthesis prompts must constrain claims to retrieved snippets and emit clear inline references for every factual statement.',
         ],
       },
     ],
     takeaway:
-      'Investing early in Auto Layout variants and component states keeps large mobile prototypes fast to iterate and cohesive end to end.',
+      'Task-aware LLM routing combined with concurrent retrieval lowers end-to-end RAG latency without sacrificing citation quality.',
   },
   {
-    slug: 'calm-navigation-flows',
-    title: 'Making Complex Booking and ERP Flows Feel Effortless',
+    slug: 'browser-ide-webcontainer-monaco',
+    title: 'Agentic SSE Tool Calling With Groq, WebContainer & Monaco',
     readTime: '4 min read',
-    topic: 'UX Architecture',
-    published: '2025',
-    excerpt:
-      'Good navigation stays out of the way—highlighting the user’s primary decision instead of surfacing every secondary option upfront.',
-    intro:
-      'Whether someone is booking a flight or completing a multi-step internal ERP task, overwhelm rarely happens because the product lacks features. It happens when every secondary option competes for attention at the exact same moment as the primary action.',
-    sections: [
-      {
-        heading: '1. Prioritise the first decision in Air Travel',
-        paragraphs: [
-          'Many travel homepages pack promotional banners, loyalty popups, and dense fare tables right above the fold. When designing the Air Travel homepage concept, I focused first on the natural order a traveller thinks in: Where am I flying from, where am I going, when, and how do I start searching?',
-          'By anchoring a clean, spacious booking control above the fold and placing destination discovery cleanly beneath it, the page feels welcoming without slowing down people who already know their route.',
-        ],
-        bullets: [
-          'Group related inputs together visually so the search bar reads as one calm unit.',
-          'Use plain, scannable labels instead of clever copy inside form controls.',
-          'Keep top navigation focused on the highest-frequency destinations.',
-        ],
-      },
-      {
-        heading: '2. Progressive disclosure in operational ERP screens',
-        paragraphs: [
-          'On ERP workflows at work’struly, internal users often needed access to detailed fields—but rarely all at once. Breaking dense forms into logical steps and tucking occasional settings behind contextual actions helped keep daily screens clean while preserving full operational capability.',
-        ],
-      },
-    ],
-    takeaway:
-      'Clarity in complex flows comes from sequencing decisions in the order users actually make them.',
-  },
-  {
-    slug: 'research-to-wireframes',
-    title: 'From User Interviews to Clean Wireframes Without Losing Context',
-    readTime: '4 min read',
-    topic: 'UX Process',
+    topic: 'Agentic AI',
     published: '2026',
     excerpt:
-      'How structured listening during user interviews translates messy operational pain points into clear user flows and testable prototypes.',
+      'How Kivo combines Groq LLM tool calling, SSE streams, WebContainer API, and Monaco Editor to render generated web apps in under 3 seconds.',
     intro:
-      'User interviews often surface rich, unstructured stories: workarounds people invent in spreadsheets, steps they double-check out of habit, and moments where terminology feels confusing. The real craft in UX design is translating those raw observations into clear flows without losing the context behind them.',
+      'Spinning up remote sandboxes for every AI code-generation prompt introduces cold-start latency, container orchestration overhead, and sluggish feedback loops. In Kivo, moving Node.js execution directly into the browser via WebContainer API turned prompt-to-preview into an immediate, stateful workflow.',
     sections: [
       {
-        heading: '1. Capture behaviour, not just feature requests',
+        heading: '1. Streaming generation directly into a client-side filesystem',
         paragraphs: [
-          'When speaking with users during my UI/UX internship, people rarely say “we need better information architecture.” Instead, they describe what slows them down—switching between tabs to verify an order number, or hesitating before clicking submit.',
-          'Writing down the exact moment of friction alongside the business requirement kept every wireframe grounded in real behaviour rather than abstract assumptions.',
+          'Using Next.js 16 and Express backed by Groq LLM, Kivo streams structured tool calls over Server-Sent Events (SSE) rather than waiting for a full project bundle to finish generating.',
+          'Each file write and dependency action updates the in-browser workspace incrementally, letting users watch files populate in Monaco Editor while the dev server boots inside WebContainer.',
         ],
         bullets: [
-          'Document the current workaround before sketching the new screen.',
-          'Map the happy path and edge cases together in a quick user flow first.',
-          'Stay in low-fidelity wireframes until the step sequence feels obvious.',
+          'Keep SSE event payloads focused on explicit file diffs and shell actions.',
+          'Persist workspace state in IndexedDB so reloads recover edited files immediately.',
+          'Enforce Redis rate limiting at the Express API boundary to protect inference bursts.',
         ],
       },
       {
-        heading: '2. Move from flow clarity to visual polish',
+        heading: '2. Keeping latency under 3 seconds',
         paragraphs: [
-          'Once a flow makes sense in simple boxes and arrows, moving into high-fidelity Figma UI becomes focused and deliberate. Typography, spacing, and reusable components refine an already sound structure instead of trying to rescue a confusing flow.',
+          'Fast token throughput from Groq only helps if the surrounding pipeline does not block on sequential steps. Booting the client runtime in parallel with the initial generation stream lets the first UI render appear in under 3 seconds.',
         ],
       },
     ],
     takeaway:
-      'Good visual design works best when it is built on top of clearly mapped user behaviour and validated flow structure.',
+      'Combining fast inference, SSE tool-calling streams, and browser-native execution removes cloud sandbox latency from AI web builders.',
+  },
+  {
+    slug: 'custom-asgi-rate-limiting',
+    title: 'Custom ASGI Middleware for Rate Limiting and Consistent API Errors',
+    readTime: '4 min read',
+    topic: 'AI Backend',
+    published: '2025',
+    excerpt:
+      'Why handling client rate limits (60 req/min) and error envelopes at the ASGI boundary keeps 10+ FastAPI endpoints predictable.',
+    intro:
+      'When an AI backend exposes 10+ endpoints—covering search, streaming synthesis, history, and health checks—duplicating rate-limit checks or exception formatting inside individual route handlers quickly drifts out of sync.',
+    sections: [
+      {
+        heading: '1. Enforcing 60 requests/min at the ASGI layer',
+        paragraphs: [
+          'In Oryn, writing custom ASGI middleware allowed request throttling (60 requests/min per client) to run before route matching or downstream LLM calls execute, protecting expensive retrieval and model quotas.',
+        ],
+        bullets: [
+          'Evaluate per-client request budgets at the middleware boundary before handler allocation.',
+          'Return consistent JSON error envelopes across every FastAPI route.',
+          'Preserve clean HTTP status codes and retry headers for client-side handling.',
+        ],
+      },
+      {
+        heading: '2. Centralized error normalization',
+        paragraphs: [
+          'Whether a failure originates from upstream retrieval timeouts, validation, or rate limits, a single middleware pass ensures clients always parse one predictable error schema.',
+        ],
+      },
+    ],
+    takeaway:
+      'Cross-cutting concerns like rate limiting and error formatting belong in ASGI middleware rather than repeated per-endpoint logic.',
+  },
+  {
+    slug: 'multi-tenant-rbac-and-cms',
+    title: 'Implementing Multi-Tenant RBAC and CMS Workflows in Production',
+    readTime: '4 min read',
+    topic: 'Systems',
+    published: '2026',
+    excerpt:
+      'Notes from building multi-vendor e-commerce features, role-based permissions, and Sanity CMS-driven React storefronts at FRICK.',
+    intro:
+      'Multi-tenant platforms require strict isolation between stores while keeping operational workflows straightforward for different admin roles. During my internship at FRICK, combining clear RBAC boundaries with structured CMS publishing made both security and delivery speed predictable.',
+    sections: [
+      {
+        heading: '1. Enforcing permissions across admin roles',
+        paragraphs: [
+          'In a multi-vendor e-commerce platform, store owners, operators, and super-admins interact with shared dashboards but require strictly scoped capabilities. Role-Based Access Control (RBAC) ensured store data, dashboard views, and administrative actions remained isolated to authorized roles.',
+        ],
+        bullets: [
+          'Verify role and tenant scope on every backend action, not just UI navigation.',
+          'Model dashboard feature gates from explicit role capabilities.',
+          'Separate content updates from application code deploys with Sanity CMS.',
+        ],
+      },
+      {
+        heading: '2. Cutting deployment time by 70% with Sanity CMS',
+        paragraphs: [
+          'Moving recurring page and catalog content into Sanity CMS paired with React.js let updates ship without full code rebuilds, reducing deployment time by 70%.',
+        ],
+      },
+    ],
+    takeaway:
+      'Explicit tenant-scoped RBAC protects multi-vendor operations, while headless CMS integration decouples content velocity from code deployments.',
   },
 ];
 
-export function getNoteBySlug(slug: string): DesignNote | undefined {
-  return designNotes.find((note) => note.slug === slug);
+export function getNoteBySlug(slug: string): EngineeringNote | undefined {
+  return engineeringNotes.find((note) => note.slug === slug);
 }

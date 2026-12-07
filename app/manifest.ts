@@ -1,18 +1,19 @@
 import type { MetadataRoute } from 'next';
+import { SEO_PROFILE_IMAGE } from '@/data/seo';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Sanika Sakhare — UI/UX Designer',
-    short_name: 'Sanika Sakhare',
+    name: 'Suraj Sakhare — AI Engineer',
+    short_name: 'Suraj Sakhare',
     description:
-      'UI/UX Designer portfolio of Sanika Sakhare featuring Studio X, Stride, and Air Travel.',
+      'AI Engineer portfolio of Suraj Sakhare featuring agentic AI builders, RAG answer engines, and full-stack AI systems.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0A0A0A',
     theme_color: '#0A0A0A',
     icons: [
       {
-        src: '/images/profile-avatar.jpg',
+        src: SEO_PROFILE_IMAGE,
         sizes: '512x512',
         type: 'image/jpeg',
       },

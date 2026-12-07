@@ -1,102 +1,135 @@
 'use client';
 
 import { useState } from 'react';
-import type { DesignProject } from '@/data/projects';
+import type { EngineeringProject } from '@/data/projects';
 
-export function CaseStudyArtifact({ slug }: { slug: DesignProject['slug'] }) {
+export function CaseStudyArtifact({ slug }: { slug: EngineeringProject['slug'] }) {
   switch (slug) {
-    case 'studio-agency':
-      return <StudioAgencyPreview />;
-    case 'stride':
-      return <StridePreview />;
-    case 'air-travel':
-      return <AirTravelPreview />;
+    case 'kivo':
+      return <KivoPreview />;
+    case 'oryn':
+      return <OrynPreview />;
+    case 'invo':
+      return <InvoPreview />;
+    case 'habitpulse':
+      return <HabitPulsePreview />;
   }
 }
 
-function StudioAgencyPreview() {
-  const [layoutMode, setLayoutMode] = useState<'editorial' | 'grid'>('editorial');
+function KivoPreview() {
+  const [stage, setStage] = useState<'prompt' | 'ide' | 'agent'>('prompt');
 
   return (
     <div className="rounded-xl border border-hairline bg-surface p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
         <span className="text-xs font-semibold text-ink">
-          Layout &amp; typography explorer
+          Kivo architecture explorer
         </span>
         <div className="inline-flex rounded-lg border border-hairline bg-muted p-0.5">
-          {(['editorial', 'grid'] as const).map((mode) => (
+          {(
+            [
+              { id: 'prompt', label: 'Prompt (<3s)' },
+              { id: 'ide', label: 'WebContainer IDE' },
+              { id: 'agent', label: 'SSE Loop' },
+            ] as const
+          ).map((item) => (
             <button
-              key={mode}
+              key={item.id}
               type="button"
-              aria-pressed={layoutMode === mode}
-              onClick={() => setLayoutMode(mode)}
-              className={`pressable rounded-md px-2.5 py-1 text-[11px] font-medium capitalize ${
-                layoutMode === mode
+              aria-pressed={stage === item.id}
+              onClick={() => setStage(item.id)}
+              className={`pressable rounded-md px-2.5 py-1 text-[11px] font-medium ${
+                stage === item.id
                   ? 'bg-surface text-ink'
                   : 'text-ink-tertiary hover:text-ink'
               }`}
             >
-              {mode} view
+              {item.label}
             </button>
           ))}
         </div>
       </div>
 
-      {layoutMode === 'editorial' ? (
-        <div className="rounded-lg border border-hairline bg-muted/50 p-5 space-y-4">
-          <div className="flex items-center justify-between text-xs text-ink-tertiary">
-            <span className="font-semibold text-ink">Studio®</span>
-            <span>Work · Studio · Contact</span>
+      {stage === 'prompt' ? (
+        <div className="rounded-lg border border-hairline bg-muted/50 p-4 space-y-3 text-xs">
+          <div className="flex items-center justify-between text-ink-tertiary">
+            <span className="font-mono text-ink">POST /api/generate · Groq LLM</span>
+            <span className="rounded border border-hairline bg-surface px-2 py-0.5 font-mono text-[10px] text-accent">
+              &lt;3s render
+            </span>
           </div>
-          <p className="max-w-[26ch] text-xl font-semibold leading-tight tracking-[-0.02em] text-ink">
-            Design systems and websites built with restraint.
-          </p>
-          <p className="text-xs text-ink-secondary">
-            Focused on typographic hierarchy, clear spacing, and uncluttered navigation.
-          </p>
+          <div className="rounded-md border border-hairline bg-surface p-3 text-ink-secondary">
+            “Generate a responsive analytics workspace with filterable metrics and dark mode.”
+          </div>
+          <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
+            <div className="rounded border border-hairline bg-surface p-2 text-ink">
+              Next.js 16 UI
+            </div>
+            <div className="rounded border border-hairline bg-surface p-2 text-ink">
+              Express API
+            </div>
+            <div className="rounded border border-hairline bg-surface p-2 text-ink">
+              Redis Quota
+            </div>
+          </div>
+        </div>
+      ) : stage === 'ide' ? (
+        <div className="rounded-lg border border-hairline bg-muted/50 p-4 space-y-3 text-xs">
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <div className="rounded-md border border-hairline bg-surface p-3 space-y-1.5 font-mono text-[11px]">
+              <span className="block text-ink-tertiary">Monaco Editor · IndexedDB</span>
+              <p className="text-ink">app/page.tsx</p>
+              <p className="text-ink-secondary">export default function App() {'{ ... }'}</p>
+            </div>
+            <div className="rounded-md border border-hairline bg-surface p-3 space-y-1.5 font-mono text-[11px]">
+              <span className="block text-ink-tertiary">WebContainer API · Client Node.js</span>
+              <p className="text-accent">$ npm run dev</p>
+              <p className="text-ink-secondary">Live preview mounted in browser</p>
+            </div>
+          </div>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-2.5 rounded-lg border border-hairline bg-muted/50 p-4 text-xs">
-          {['01 Identity', '02 Web Systems', '03 Art Direction', '04 Prototyping'].map(
-            (item) => (
-              <div
-                key={item}
-                className="rounded-md border border-hairline bg-surface p-3 font-medium text-ink"
-              >
-                {item}
-              </div>
-            )
-          )}
+        <div className="rounded-lg border border-hairline bg-muted/50 p-4 space-y-2 font-mono text-[11px]">
+          <div className="flex items-center justify-between text-ink-tertiary">
+            <span>event: tool_call</span>
+            <span>Redis rate limiter: OK</span>
+          </div>
+          <div className="rounded border border-hairline bg-surface p-2.5 text-ink-secondary">
+            write_file(&quot;components/Chart.tsx&quot;) → streamed via SSE
+          </div>
+          <div className="rounded border border-hairline bg-surface p-2.5 text-ink-secondary">
+            run_command(&quot;npm install&quot;) → executed in WebContainer
+          </div>
         </div>
       )}
     </div>
   );
 }
 
-function StridePreview() {
-  const [step, setStep] = useState<'discover' | 'detail' | 'bag'>('discover');
+function OrynPreview() {
+  const [stage, setStage] = useState<'router' | 'rag' | 'middleware'>('router');
 
   return (
     <div className="rounded-xl border border-hairline bg-surface p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
         <span className="text-xs font-semibold text-ink">
-          Mobile shopping flow (20+ Figma screens)
+          Oryn pipeline explorer
         </span>
         <div className="inline-flex rounded-lg border border-hairline bg-muted p-0.5">
           {(
             [
-              { id: 'discover', label: 'Discovery' },
-              { id: 'detail', label: 'Product' },
-              { id: 'bag', label: 'Bag' },
+              { id: 'router', label: 'LLM Router' },
+              { id: 'rag', label: 'RAG Citations' },
+              { id: 'middleware', label: 'ASGI Limit' },
             ] as const
           ).map((item) => (
             <button
               key={item.id}
               type="button"
-              aria-pressed={step === item.id}
-              onClick={() => setStep(item.id)}
+              aria-pressed={stage === item.id}
+              onClick={() => setStage(item.id)}
               className={`pressable rounded-md px-2.5 py-1 text-[11px] font-medium ${
-                step === item.id
+                stage === item.id
                   ? 'bg-surface text-ink'
                   : 'text-ink-tertiary hover:text-ink'
               }`}
@@ -107,92 +140,86 @@ function StridePreview() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[300px] rounded-2xl border border-hairline bg-muted/50 p-4 text-xs space-y-3">
-        {step === 'discover' ? (
-          <>
-            <div className="flex items-center justify-between">
-              <span className="font-semibold text-ink">Stride · New Drops</span>
-              <span className="rounded border border-hairline bg-surface px-2 py-0.5 text-[10px] text-ink-tertiary">
-                Filter
-              </span>
+      {stage === 'router' ? (
+        <div className="rounded-lg border border-hairline bg-muted/50 p-4 space-y-3 text-xs">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-ink">Multi-LLM Orchestration</span>
+            <span className="rounded border border-hairline bg-surface px-2 py-0.5 font-mono text-[10px] text-accent">
+              -30% avg latency
+            </span>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-3 text-[11px]">
+            <div className="rounded-md border border-hairline bg-surface p-2.5">
+              <span className="block text-ink-tertiary">1. Query Rewrite</span>
+              <span className="font-medium text-ink">Fast lightweight model</span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-lg border border-hairline bg-surface p-2.5">
-                <div className="h-12 rounded bg-muted" />
-                <p className="mt-2 font-medium text-ink">Aero Pace</p>
-                <p className="font-mono text-[11px] text-ink-tertiary">₹4,499</p>
-              </div>
-              <div className="rounded-lg border border-hairline bg-surface p-2.5">
-                <div className="h-12 rounded bg-muted" />
-                <p className="mt-2 font-medium text-ink">Runner V2</p>
-                <p className="font-mono text-[11px] text-ink-tertiary">₹4,999</p>
-              </div>
+            <div className="rounded-md border border-hairline bg-surface p-2.5">
+              <span className="block text-ink-tertiary">2. Synthesis</span>
+              <span className="font-medium text-ink">Best-suited reasoning LLM</span>
             </div>
-          </>
-        ) : step === 'detail' ? (
-          <>
-            <div className="h-16 rounded-lg bg-muted" />
-            <div className="flex items-baseline justify-between">
-              <span className="font-semibold text-ink">Runner V2</span>
-              <span className="font-mono text-ink">₹4,999</span>
+            <div className="rounded-md border border-hairline bg-surface p-2.5">
+              <span className="block text-ink-tertiary">3. Follow-ups</span>
+              <span className="font-medium text-ink">Contextual suggestions</span>
             </div>
-            <div className="grid grid-cols-4 gap-1.5">
-              {['UK 7', 'UK 8', 'UK 9', 'UK 10'].map((s, i) => (
-                <span
-                  key={s}
-                  className={`rounded border py-1 text-center text-[10px] ${
-                    i === 1
-                      ? 'border-ink bg-ink text-canvas'
-                      : 'border-hairline bg-surface text-ink-secondary'
-                  }`}
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="flex items-center justify-between font-semibold text-ink">
-              <span>Shopping Bag (1)</span>
-              <span className="font-mono">₹4,999</span>
-            </div>
-            <div className="rounded-lg border border-hairline bg-surface p-3 text-ink-secondary">
-              Runner V2 · UK 8 · Free standard delivery
-            </div>
-            <div className="rounded-lg bg-ink py-2 text-center font-medium text-canvas">
-              Proceed to Checkout
-            </div>
-          </>
-        )}
-      </div>
+          </div>
+        </div>
+      ) : stage === 'rag' ? (
+        <div className="rounded-lg border border-hairline bg-muted/50 p-4 space-y-2.5 text-xs">
+          <div className="font-mono text-[11px] text-ink-tertiary">
+            Concurrent Web Retrieval → Source Synthesis
+          </div>
+          <div className="rounded-md border border-hairline bg-surface p-3 text-ink-secondary">
+            Structured answer grounded in retrieved web documents with inline citations{' '}
+            <span className="rounded border border-hairline bg-muted px-1 font-mono text-[10px] text-ink">
+              [1]
+            </span>{' '}
+            <span className="rounded border border-hairline bg-muted px-1 font-mono text-[10px] text-ink">
+              [2]
+            </span>
+          </div>
+        </div>
+      ) : (
+        <div className="rounded-lg border border-hairline bg-muted/50 p-4 space-y-2 font-mono text-[11px]">
+          <div className="flex items-center justify-between text-ink-tertiary">
+            <span>Custom ASGI Middleware · FastAPI</span>
+            <span className="text-ink">10+ API endpoints</span>
+          </div>
+          <div className="rounded border border-hairline bg-surface p-2.5 text-ink-secondary">
+            Rate Limit: 60 requests/min per client
+          </div>
+          <div className="rounded border border-hairline bg-surface p-2.5 text-ink-secondary">
+            Error Handler: Unified JSON error envelope across all routes
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
-function AirTravelPreview() {
-  const [tripType, setTripType] = useState<'round' | 'oneway'>('round');
+function InvoPreview() {
+  const [view, setView] = useState<'rbac' | 'analytics' | 'workflow'>('rbac');
 
   return (
     <div className="rounded-xl border border-hairline bg-surface p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
         <span className="text-xs font-semibold text-ink">
-          Homepage booking hierarchy
+          Invo workspace explorer
         </span>
         <div className="inline-flex rounded-lg border border-hairline bg-muted p-0.5">
           {(
             [
-              { id: 'round', label: 'Round trip' },
-              { id: 'oneway', label: 'One way' },
+              { id: 'rbac', label: 'RBAC Roles' },
+              { id: 'analytics', label: 'Analytics' },
+              { id: 'workflow', label: 'Billing Flow' },
             ] as const
           ).map((item) => (
             <button
               key={item.id}
               type="button"
-              aria-pressed={tripType === item.id}
-              onClick={() => setTripType(item.id)}
+              aria-pressed={view === item.id}
+              onClick={() => setView(item.id)}
               className={`pressable rounded-md px-2.5 py-1 text-[11px] font-medium ${
-                tripType === item.id
+                view === item.id
                   ? 'bg-surface text-ink'
                   : 'text-ink-tertiary hover:text-ink'
               }`}
@@ -203,27 +230,108 @@ function AirTravelPreview() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-hairline bg-muted/50 p-4 space-y-3 text-xs">
-        <div className="grid gap-2 sm:grid-cols-4">
-          <div className="rounded-md border border-hairline bg-surface p-2.5">
-            <span className="block text-[10px] text-ink-tertiary">From</span>
-            <span className="font-semibold text-ink">Pune (PNQ)</span>
+      {view === 'rbac' ? (
+        <div className="grid gap-2 sm:grid-cols-3 rounded-lg border border-hairline bg-muted/50 p-4 text-[11px]">
+          <div className="rounded-md border border-hairline bg-surface p-3">
+            <span className="block font-semibold text-ink">Admin</span>
+            <span className="text-ink-secondary">Full org &amp; billing policies</span>
           </div>
-          <div className="rounded-md border border-hairline bg-surface p-2.5">
-            <span className="block text-[10px] text-ink-tertiary">To</span>
-            <span className="font-semibold text-ink">Bengaluru (BLR)</span>
+          <div className="rounded-md border border-hairline bg-surface p-3">
+            <span className="block font-semibold text-ink">Finance</span>
+            <span className="text-ink-secondary">Invoices, payouts &amp; reports</span>
           </div>
-          <div className="rounded-md border border-hairline bg-surface p-2.5">
-            <span className="block text-[10px] text-ink-tertiary">Dates</span>
-            <span className="font-semibold text-ink">
-              {tripType === 'round' ? '14 – 18 May' : '14 May'}
-            </span>
-          </div>
-          <div className="flex items-center justify-center rounded-md bg-ink p-2.5 font-medium text-canvas">
-            Find flights
+          <div className="rounded-md border border-hairline bg-surface p-3">
+            <span className="block font-semibold text-ink">Viewer</span>
+            <span className="text-ink-secondary">Read-only ledger access</span>
           </div>
         </div>
+      ) : view === 'analytics' ? (
+        <div className="grid grid-cols-3 gap-2 rounded-lg border border-hairline bg-muted/50 p-4 text-xs">
+          <div className="rounded-md border border-hairline bg-surface p-3">
+            <span className="block text-[10px] text-ink-tertiary">Total Revenue</span>
+            <span className="font-mono font-semibold text-ink tabular-nums">Tracked</span>
+          </div>
+          <div className="rounded-md border border-hairline bg-surface p-3">
+            <span className="block text-[10px] text-ink-tertiary">Pending</span>
+            <span className="font-mono font-semibold text-ink tabular-nums">Status</span>
+          </div>
+          <div className="rounded-md border border-hairline bg-surface p-3">
+            <span className="block text-[10px] text-ink-tertiary">Clients</span>
+            <span className="font-mono font-semibold text-ink tabular-nums">Directory</span>
+          </div>
+        </div>
+      ) : (
+        <div className="rounded-lg border border-hairline bg-muted/50 p-4 text-xs space-y-2">
+          <div className="rounded border border-hairline bg-surface p-2.5 text-ink-secondary">
+            1. Create client &amp; line-item invoice → 2. Enforce RBAC checks → 3. Track settlement
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function HabitPulsePreview() {
+  const [view, setView] = useState<'otp' | 'streaks' | 'saas'>('otp');
+
+  return (
+    <div className="rounded-xl border border-hairline bg-surface p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+        <span className="text-xs font-semibold text-ink">
+          Habit Pulse SaaS explorer
+        </span>
+        <div className="inline-flex rounded-lg border border-hairline bg-muted p-0.5">
+          {(
+            [
+              { id: 'otp', label: 'OTP Auth' },
+              { id: 'streaks', label: 'Analytics' },
+              { id: 'saas', label: 'Reminders & Plans' },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={view === item.id}
+              onClick={() => setView(item.id)}
+              className={`pressable rounded-md px-2.5 py-1 text-[11px] font-medium ${
+                view === item.id
+                  ? 'bg-surface text-ink'
+                  : 'text-ink-tertiary hover:text-ink'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
+
+      {view === 'otp' ? (
+        <div className="rounded-lg border border-hairline bg-muted/50 p-4 text-xs space-y-2">
+          <div className="font-mono text-[11px] text-ink-tertiary">
+            Passwordless Email OTP Onboarding
+          </div>
+          <div className="rounded border border-hairline bg-surface p-3 text-ink-secondary">
+            Verify one-time passcode → issue session → sync user habits &amp; journals
+          </div>
+        </div>
+      ) : view === 'streaks' ? (
+        <div className="grid grid-cols-2 gap-2.5 rounded-lg border border-hairline bg-muted/50 p-4 text-xs">
+          <div className="rounded-md border border-hairline bg-surface p-3">
+            <span className="block text-[10px] text-ink-tertiary">Habit Tracking</span>
+            <span className="font-medium text-ink">Unlimited habits &amp; streaks</span>
+          </div>
+          <div className="rounded-md border border-hairline bg-surface p-3">
+            <span className="block text-[10px] text-ink-tertiary">Reflection</span>
+            <span className="font-medium text-ink">Daily journal entries</span>
+          </div>
+        </div>
+      ) : (
+        <div className="rounded-lg border border-hairline bg-muted/50 p-4 text-xs space-y-2">
+          <div className="rounded border border-hairline bg-surface p-3 text-ink-secondary">
+            Scheduled habit reminders + integrated SaaS subscription billing
+          </div>
+        </div>
+      )}
     </div>
   );
 }

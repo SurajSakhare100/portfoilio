@@ -1,8 +1,9 @@
-import type { ToolIconId } from '@/data/profile';
+import type { SkillIconId } from '@/data/profile';
 
-export interface DesignProject {
-  slug: 'studio-agency' | 'stride' | 'air-travel';
+export interface EngineeringProject {
+  slug: 'kivo' | 'oryn' | 'invo' | 'habitpulse';
   title: string;
+  subtitle: string;
   tag: string;
   category: string;
   year: string;
@@ -10,85 +11,133 @@ export interface DesignProject {
   imageAlt: string;
   shortDescription: string;
   role: string;
-  figmaUrl: string | null;
-  tools: ToolIconId[];
-  designFocus: string[];
+  liveUrl: string | null;
+  githubUrl: string | null;
+  tools: SkillIconId[];
+  architectureFocus: string[];
   overview: string;
   highlights: string[];
 }
 
-export const projects: DesignProject[] = [
+export const projects: EngineeringProject[] = [
   {
-    slug: 'studio-agency',
-    title: 'Studio X',
-    tag: 'Studio X · Concept',
-    category: 'WEB DESIGN · FIGMA',
+    slug: 'kivo',
+    title: 'Kivo',
+    subtitle: 'Agentic AI Web Builder',
+    tag: 'Kivo · Agentic AI',
+    category: 'GROQ · SSE AGENTS · NEXT.JS 16 · REDIS',
     year: '2026',
-    imageUrl: '/images/studio-x.jpg',
-    imageAlt: 'Studio X creative agency website UI concept designed in Figma',
+    imageUrl: '/images/kivo-preview.png',
+    imageAlt:
+      'Kivo AI Full-Stack Web Builder homepage showing natural language app generation interface',
     shortDescription:
-      'A personal concept for a creative agency website, with a focus on typography, layout, and clear navigation.',
-    role: 'UI/UX Design Concept',
-    figmaUrl:
-      'https://www.figma.com/design/w3PDoNA9Uhk4tsUB1HlFH1/StudioX?t=c401T4V3XWcwOHXR-0',
-    tools: ['figma', 'framer'],
-    designFocus: ['Editorial Typography', 'Grid Rhythm', 'Navigation Clarity'],
+      'An agentic AI web builder powered by Groq LLM tool calling, SSE streaming, Next.js 16, and WebContainer that generates and executes live apps in under 3 seconds.',
+    role: 'Agentic AI & Runtime Architecture',
+    liveUrl: 'https://kivo.surajx.in',
+    githubUrl: 'https://github.com/SurajSakhare100/Kivo',
+    tools: ['agents', 'groq', 'nextjs', 'express', 'redis', 'webcontainer', 'monaco'],
+    architectureFocus: [
+      'Agentic Tool-Calling Loop',
+      '<3s Groq Inference & SSE',
+      'WebContainer Execution',
+    ],
     overview:
-      'Studio Agency explores how a modern creative studio can present its work without visual clutter. The layout pairs confident display typography with disciplined grid proportions and quiet navigation so visitors can scan services and selected work effortlessly.',
+      'Kivo turns natural-language prompts into running full-stack web apps through a low-latency agentic loop. Pairing Groq LLM inference and Express SSE tool-calling streams with Next.js 16, WebContainer API for client-side Node.js execution, Monaco Editor, and Redis rate limiting eliminates remote container cold starts.',
     highlights: [
-      'Structured an asymmetric editorial grid separating project storytelling from navigation chrome.',
-      'Defined a clear type scale and generous whitespace rhythm across desktop and mobile breakpoints.',
-      'Focused on calm hover states and clear visual hierarchy over heavy decorative elements.',
+      'Engineered an agentic AI loop with structured tool calling, SSE streaming, and Redis rate limiting for sub-3s prompt-to-preview generation.',
+      'Built an end-to-end LLM code-generation pipeline using Next.js 16, Express, and Groq LLM to synthesize and render interactive web apps.',
+      'Developed a browser-based execution environment with WebContainer API, Monaco Editor, and IndexedDB persistence for instant live previews.',
     ],
   },
   {
-    slug: 'stride',
-    title: 'Stride',
-    tag: 'Stride · Mobile UI',
-    category: 'MOBILE APP · FIGMA',
+    slug: 'oryn',
+    title: 'Oryn',
+    subtitle: 'RAG & Multi-LLM Answer Engine',
+    tag: 'Oryn · RAG & Routing',
+    category: 'RAG · MULTI-LLM · FASTAPI · ASGI',
     year: '2025',
-    imageUrl: '/images/stride.jpg',
-    imageAlt: 'Stride online clothing store 20+ mobile UI screens in Figma',
+    imageUrl: '/images/oryn-preview.jpg',
+    imageAlt:
+      'Oryn AI Answer Engine homepage showcasing live web search grounded in cited sources',
     shortDescription:
-      'Designed 20+ mobile screens for product discovery, browsing, and shopping, with reusable Figma components and an interactive prototype.',
-    role: 'Mobile UI/UX & Component System',
-    figmaUrl:
-      'https://www.figma.com/community/file/1572519772054679564/stride-mobile-ecommerce-app',
-    tools: ['figma', 'miro'],
-    designFocus: ['20+ Mobile Screens', 'Component Library', 'Interactive Prototype'],
+      'A low-latency RAG answer engine with multi-LLM routing, query rewriting, concurrent web retrieval, source-cited synthesis, and ASGI rate-limiting middleware.',
+    role: 'AI Orchestration & RAG Systems',
+    liveUrl: 'https://oryn.surajx.in',
+    githubUrl: 'https://github.com/SurajSakhare100/oryn',
+    tools: ['rag', 'agents', 'python', 'fastapi', 'asgi'],
+    architectureFocus: [
+      'Multi-LLM Routing (-30% Latency)',
+      'Concurrent Web RAG',
+      'ASGI Rate Limiting (60 req/min)',
+    ],
     overview:
-      'Stride is a mobile e-commerce UI/UX design project built around effortless product browsing. Rather than designing isolated static screens, I structured a reusable Figma component library covering product cards, filters, size selectors, and checkout states.',
+      'Oryn turns open-ended queries into fast, verifiable, source-cited answers. Rather than routing every stage through one monolithic model, the RAG pipeline rewrites queries, dispatches each task to the best-suited LLM, runs concurrent web retrieval, and enforces per-client quotas via custom ASGI middleware.',
     highlights: [
-      'Designed 20+ connected mobile screens spanning onboarding, discovery, product detail, cart, and checkout.',
-      'Built reusable Auto Layout Figma components with consistent spacing, touch targets, and states.',
-      'Connected end-to-end flows into an interactive Figma prototype to test browsing and purchase transitions.',
+      'Designed multi-LLM orchestration for query rewriting and contextual follow-up generation, routing each step to the optimal model and cutting average response time by 30%.',
+      'Built a concurrent web retrieval and source-cited RAG pipeline grounded in live retrieved evidence.',
+      'Implemented custom ASGI middleware for rate limiting (60 requests/min per client) and centralized error handling across all 10+ FastAPI endpoints.',
     ],
   },
   {
-    slug: 'air-travel',
-    title: 'Air Travel',
-    tag: 'Air Travel · Booking Concept',
-    category: 'WEB EXPERIENCE · FIGMA',
+    slug: 'invo',
+    title: 'Invo',
+    subtitle: 'Enterprise Invoice Management',
+    tag: 'Invo · Billing & RBAC',
+    category: 'NEXT.JS · POSTGRESQL · RBAC · ANALYTICS',
     year: '2025',
-    imageUrl: '/images/air-travel.jpg',
-    imageAlt: 'Air Travel responsive flight-booking homepage concept in Figma',
+    imageUrl: '/images/invo-preview.jpg',
+    imageAlt:
+      'Invo enterprise invoice management platform landing page and billing dashboard preview',
     shortDescription:
-      'A responsive flight-booking homepage concept focused on useful information hierarchy, intuitive navigation, and visual balance.',
-    role: 'Responsive Web UI/UX Concept',
-    figmaUrl:
-      'https://www.figma.com/design/XIe4Odty1t9Ey11F7mFmyi/airtravel?node-id=0-1&p=f&t=T573TBZeE0e5oudh-0',
-    tools: ['figma', 'webflow'],
-    designFocus: ['Information Hierarchy', 'Booking Flow', 'Visual Balance'],
+      'An enterprise-grade invoice management platform featuring Role-Based Access Control (RBAC), financial dashboards, client tracking, and business analytics.',
+    role: 'Full-Stack Architecture & RBAC',
+    liveUrl: 'https://www.invo.surajx.in',
+    githubUrl: 'https://github.com/SurajSakhare100/invo',
+    tools: ['nextjs', 'typescript', 'postgresql', 'prisma', 'tailwind'],
+    architectureFocus: [
+      'Role-Based Access Control',
+      'Financial Analytics',
+      'Invoice & Client Workflows',
+    ],
     overview:
-      'Flight booking interfaces often overwhelm travellers with competing banners, dense fare tables, and cramped search controls. Air Travel reimagines the homepage around a calm, scannable booking bar, clear route discovery, and balanced visual breathing room.',
+      'Invo gives freelancers, finance teams, and agencies one structured workspace to create invoices, manage customers and transactions, monitor pending balances, and enforce strict permissions across organization roles.',
     highlights: [
-      'Prioritised the core origin, destination, date, and passenger controls above the fold.',
-      'Established clear visual grouping and contrast between primary booking actions and destination inspiration.',
-      'Designed responsive web frames structured cleanly across desktop, tablet, and mobile viewports.',
+      'Implemented Role-Based Access Control (RBAC) across billing roles to safeguard invoice operations, customer records, and financial actions.',
+      'Built interactive financial dashboards tracking total revenue, pending invoices, transactions, and client metrics.',
+      'Designed structured invoice creation and payment-tracking workflows backed by PostgreSQL and Prisma.',
+    ],
+  },
+  {
+    slug: 'habitpulse',
+    title: 'Habit Pulse',
+    subtitle: 'Habit Tracker SaaS',
+    tag: 'Habit Pulse · SaaS',
+    category: 'NEXT.JS · OTP AUTH · ANALYTICS · SAAS',
+    year: '2025',
+    imageUrl: '/images/habitpulse-preview.jpg',
+    imageAlt:
+      'Habit Pulse full-stack habit tracking SaaS landing page highlighting analytics and daily routines',
+    shortDescription:
+      'A full-stack habit-tracking SaaS application equipped with OTP login authentication, progress analytics, daily reminders, journal entries, and subscription payments.',
+    role: 'Full-Stack SaaS Engineering',
+    liveUrl: 'https://habitpulse.surajx.in',
+    githubUrl: 'https://github.com/SurajSakhare100/habit-pulse',
+    tools: ['nextjs', 'typescript', 'nodejs', 'mongodb', 'tailwind'],
+    architectureFocus: [
+      'OTP Authentication',
+      'Progress & Streak Analytics',
+      'Reminders & Subscriptions',
+    ],
+    overview:
+      'Habit Pulse helps users build and sustain daily routines by combining passwordless OTP onboarding, unlimited habit and journal tracking, consistency analytics, scheduled reminders, and subscription billing in a clean web workspace.',
+    highlights: [
+      'Built passwordless OTP-based authentication and full-stack user account workflows.',
+      'Implemented unlimited habit tracking, journal entries, and streak analytics dashboards to visualize daily consistency.',
+      'Integrated automated reminders and subscription payment flows for SaaS plan management.',
     ],
   },
 ];
 
-export function getProjectBySlug(slug: string): DesignProject | undefined {
+export function getProjectBySlug(slug: string): EngineeringProject | undefined {
   return projects.find((project) => project.slug === slug);
 }

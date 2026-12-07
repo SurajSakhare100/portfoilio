@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'motion/react';
 
 type Theme = 'dark' | 'light';
 
-const THEME_EVENT = 'sanika-theme-change';
+const THEME_EVENT = 'portfolio-theme-change';
 
 function subscribe(callback: () => void) {
   window.addEventListener(THEME_EVENT, callback);

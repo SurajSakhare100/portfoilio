@@ -4,9 +4,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getProjectBySlug, projects } from '@/data/projects';
-import { profile } from '@/data/profile';
+import { profile, skillNameMap } from '@/data/profile';
 import { SEO_PROFILE_IMAGE, SITE_URL } from '@/data/seo';
 import { CaseStudyArtifact } from '@/components/CaseStudyArtifact';
+import { GitHubSvg, SkillSvgIcon } from '@/components/icons/TechIcons';
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
@@ -23,7 +24,7 @@ export async function generateMetadata({
     return { title: 'Project Not Found' };
   }
   return {
-    title: `${project.title} — ${project.category}`,
+    title: `${project.title} – ${project.subtitle}`,
     description: project.shortDescription,
     alternates: {
       canonical: `/work/${project.slug}`,
@@ -31,7 +32,7 @@ export async function generateMetadata({
     openGraph: {
       type: 'article',
       url: `${SITE_URL}/work/${project.slug}`,
-      title: `${project.title} — Sanika Sakhare`,
+      title: `${project.title} — ${profile.shortName}`,
       description: project.shortDescription,
       images: [
         {
@@ -48,7 +49,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${project.title} — Sanika Sakhare`,
+      title: `${project.title} — ${profile.shortName}`,
       description: project.shortDescription,
       images: [project.imageUrl],
     },
@@ -111,7 +112,7 @@ export default async function ProjectDetailPage({
         </div>
 
         <h1 className="text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl text-balance">
-          {project.title}
+          {project.title} – {project.subtitle}
         </h1>
 
         <p className="text-[15px] leading-[1.6] text-ink-secondary text-pretty">
@@ -119,23 +120,48 @@ export default async function ProjectDetailPage({
         </p>
 
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          {project.designFocus.map((focus) => (
+          {project.tools.map((toolId) => (
+            <span
+              key={toolId}
+              className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-muted/60 px-2.5 py-1 text-xs font-medium text-ink-secondary"
+            >
+              <SkillSvgIcon id={toolId} className="h-3.5 w-3.5 shrink-0" />
+              <span>{skillNameMap[toolId]}</span>
+            </span>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {project.architectureFocus.map((focus) => (
             <span
               key={focus}
-              className="rounded-md border border-hairline bg-muted/60 px-2.5 py-1 text-xs font-medium text-ink-secondary"
+              className="rounded-md border border-hairline bg-surface px-2.5 py-1 text-xs font-medium text-ink-secondary"
             >
               {focus}
             </span>
           ))}
-          {project.figmaUrl ? (
+
+          {project.liveUrl ? (
             <a
-              href={project.figmaUrl}
+              href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="pressable inline-flex items-center gap-1 rounded-md bg-ink px-3 py-1 text-xs font-medium text-canvas hover:bg-ink/90"
             >
-              <span>Open in Figma</span>
+              <span>Live Demo</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            </a>
+          ) : null}
+
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pressable inline-flex items-center gap-1.5 rounded-md border border-hairline bg-surface px-3 py-1 text-xs font-medium text-ink hover:border-hairline-strong"
+            >
+              <GitHubSvg className="h-3.5 w-3.5" />
+              <span>GitHub</span>
             </a>
           ) : null}
         </div>
@@ -144,7 +170,7 @@ export default async function ProjectDetailPage({
       <div className="mt-8 space-y-8">
         <section className="space-y-2">
           <h2 className="text-xs font-semibold tracking-[0.08em] text-ink-tertiary uppercase">
-            Design Overview
+            System Overview
           </h2>
           <p className="text-[15px] leading-[1.65] text-ink-secondary text-pretty">
             {project.overview}
@@ -153,14 +179,14 @@ export default async function ProjectDetailPage({
 
         <section className="space-y-3">
           <h2 className="text-xs font-semibold tracking-[0.08em] text-ink-tertiary uppercase">
-            Interactive UI Preview
+            Interactive Architecture Preview
           </h2>
           <CaseStudyArtifact slug={project.slug} />
         </section>
 
         <section className="space-y-3">
           <h2 className="text-xs font-semibold tracking-[0.08em] text-ink-tertiary uppercase">
-            Key Design Highlights
+            Engineering Highlights
           </h2>
           <ul className="space-y-2 rounded-xl border border-hairline bg-surface p-4 text-sm text-ink-secondary">
             {project.highlights.map((point) => (

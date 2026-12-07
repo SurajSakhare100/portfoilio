@@ -1,8 +1,8 @@
 {
-  "name": "sanika-portfolio",
+  "name": "suraj-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal product and design portfolio for Sanika Sakhare, Aspiring Associate Product Manager.",
+  "description": "Personal portfolio for Suraj Sakhare, Full-Stack & AI Software Engineer.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
