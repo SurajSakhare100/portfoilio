@@ -196,21 +196,25 @@ export function WorkTabs() {
               <Link
                 key={note.slug}
                 href={`/notes/${note.slug}`}
-                className="group flex items-start justify-between gap-4 p-4 transition-colors hover:bg-muted/40"
+                className="group flex items-start justify-between gap-4 p-5 transition-colors hover:bg-muted/40"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[11px] text-ink-tertiary">
-                    <span className="font-semibold uppercase tracking-[0.04em] text-ink-secondary">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-tertiary">
+                    <span className="rounded border border-hairline bg-muted/70 px-2 py-0.5 font-semibold uppercase tracking-[0.04em] text-ink-secondary">
                       {note.topic}
                     </span>
-                    <span>·</span>
                     <span className="tabular-nums">{note.readTime}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">{note.published}</span>
                   </div>
-                  <h3 className="text-sm font-semibold text-ink group-hover:underline">
+                  <h3 className="text-[15px] font-semibold text-ink group-hover:underline">
                     {note.title}
                   </h3>
-                  <p className="text-[13px] leading-[1.5] text-ink-secondary text-pretty">
+                  <p className="text-[13px] leading-[1.6] text-ink-secondary text-pretty">
                     {note.excerpt}
+                  </p>
+                  <p className="text-[12px] text-ink-tertiary line-clamp-1">
+                    Key takeaway: {note.takeaway}
                   </p>
                 </div>
                 <ArrowUpRight

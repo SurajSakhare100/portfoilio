@@ -4,7 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { profile } from '@/data/profile';
-import { MailColorSvg } from '@/components/icons/TechIcons';
+import {
+  BehanceSvg,
+  LinkedInSvg,
+  MailColorSvg,
+} from '@/components/icons/TechIcons';
 
 export function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -29,22 +33,22 @@ export function Footer() {
   const show = shouldReduceMotion ? true : visible;
 
   return (
-    <footer ref={footerRef} className="border-t border-hairline bg-canvas">
-      <div className="mx-auto flex max-w-[720px] flex-col items-center gap-4 px-5 py-10 text-center sm:px-6 md:border-x md:border-hairline">
+    <footer id="footer" ref={footerRef} className="border-t border-hairline bg-canvas">
+      <div className="mx-auto flex max-w-[720px] flex-col items-center gap-5 px-5 py-10 text-center sm:px-6 md:border-x md:border-hairline">
         {/* Calligraphic Handwritten "Sanika" Signature Writing Animation */}
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="relative inline-block px-4 py-1">
+        <div className="flex flex-col items-center gap-1">
+          <div className="relative inline-block px-4 pt-1 pb-0.5">
             <motion.div
-              className="py-2 px-2"
+              className="pt-2 pb-0 px-2"
               initial={
                 shouldReduceMotion
-                  ? { clipPath: 'inset(-12px -8px -12px -8px)', opacity: 1 }
-                  : { clipPath: 'inset(-12px 100% -12px -8px)', opacity: 0.6 }
+                  ? { clipPath: 'inset(-12px -8px -4px -8px)', opacity: 1 }
+                  : { clipPath: 'inset(-12px 100% -4px -8px)', opacity: 0.6 }
               }
               animate={
                 show
-                  ? { clipPath: 'inset(-12px -8px -12px -8px)', opacity: 1 }
-                  : { clipPath: 'inset(-12px 100% -12px -8px)', opacity: 0.6 }
+                  ? { clipPath: 'inset(-12px -8px -4px -8px)', opacity: 1 }
+                  : { clipPath: 'inset(-12px 100% -4px -8px)', opacity: 0.6 }
               }
               transition={{
                 duration: show ? 1.25 : 0.25,
@@ -53,7 +57,7 @@ export function Footer() {
               }}
             >
               <span
-                className="block select-none text-[52px] leading-[1.45] tracking-[0.01em] text-ink"
+                className="block select-none text-[52px] leading-[1.2] tracking-[0.01em] text-ink"
                 style={{ fontFamily: '"Sacramento", cursive' }}
               >
                 Sanika
@@ -90,7 +94,8 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-ink-secondary">
+        {/* Social & Contact Links */}
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-ink-secondary">
           <a
             href={`mailto:${profile.email}`}
             className="inline-flex items-center gap-1.5 hover:text-ink"
@@ -98,15 +103,35 @@ export function Footer() {
             <MailColorSvg className="h-3.5 w-3.5" />
             <span>{profile.email}</span>
           </a>
-          <span aria-hidden="true" className="text-hairline-strong">
-            ·
-          </span>
+
+          {profile.links.linkedinUrl ? (
+            <a
+              href={profile.links.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-ink"
+            >
+              <LinkedInSvg className="h-3.5 w-3.5" />
+              <span>LinkedIn</span>
+            </a>
+          ) : null}
+
+          {profile.links.behanceUrl ? (
+            <a
+              href={profile.links.behanceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-ink"
+            >
+              <BehanceSvg className="h-3.5 w-3.5" />
+              <span>Behance</span>
+            </a>
+          ) : null}
+
           <Link href="/#work" className="hover:text-ink">
             Projects
           </Link>
-          <span aria-hidden="true" className="text-hairline-strong">
-            ·
-          </span>
+
           <a href="#main-content" className="hover:text-ink">
             Back to top ↑
           </a>

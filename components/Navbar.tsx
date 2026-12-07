@@ -10,7 +10,7 @@ const navLinks = [
   { href: '/#experience', label: 'Experience' },
   { href: '/#work', label: 'Projects' },
   { href: '/#skills', label: 'Skills' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/#footer', label: 'Contact' },
 ];
 
 export function Navbar() {

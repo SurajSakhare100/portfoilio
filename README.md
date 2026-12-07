@@ -28,8 +28,7 @@ app/
 components/
 ├── icons/TechIcons.tsx      # Custom SVG icons (Figma, Framer, Webflow, Miro, Notion, Canva, LinkedIn, Behance)
 ├── CaseStudyArtifact.tsx    # Interactive UI previews per project
-├── ContactSection.tsx       # Direct email, clipboard copy, and social link handling
-├── Footer.tsx               # Minimal footer
+├── Footer.tsx               # Animated Sanika signature & contact/social links
 ├── HeroSocials.tsx          # Compact hero social & email icon controls
 ├── Navbar.tsx               # Sticky single-column top bar + mobile navigation
 ├── SkillsMatrix.tsx         # UI/UX & frontend capability pillars + SVG stack badges

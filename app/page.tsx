@@ -5,7 +5,6 @@ import { SEO_PROFILE_IMAGE, SITE_URL } from '@/data/seo';
 import { HeroSocials } from '@/components/HeroSocials';
 import { WorkTabs } from '@/components/WorkTabs';
 import { SkillsMatrix } from '@/components/SkillsMatrix';
-import { ContactSection } from '@/components/ContactSection';
 import { MarginSection } from '@/components/MarginAnnotation';
 
 export default function HomePage() {
@@ -260,20 +259,6 @@ export default function HomePage() {
             Design Tools &amp; Skills
           </h2>
           <SkillsMatrix />
-        </MarginSection>
-
-        <div className="hatch-divider" aria-hidden="true" />
-
-        {/* Contact */}
-        <MarginSection
-          id="contact"
-          label="say hello"
-          side="right"
-          topClass="top-9"
-          enterDelay={0.22}
-          className="px-5 py-9 sm:px-6"
-        >
-          <ContactSection />
         </MarginSection>
       </div>
     </div>

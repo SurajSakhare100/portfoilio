@@ -83,6 +83,7 @@ export function OnekoKitty() {
     let mousePosX = startX;
     let mousePosY = startY;
     let hasMouseMoved = false;
+    let isSleepLocked = false;
 
     let frameCount = 0;
     let idleTime = 12;
@@ -105,7 +106,6 @@ export function OnekoKitty() {
       )}px, 0) scale(1.6875)`;
     }
 
-    // Start curled up sleeping cleanly at initial position
     el.style.opacity = '1';
     placeKitty();
     setSprite('sleeping', 0);
@@ -116,7 +116,25 @@ export function OnekoKitty() {
       hasMouseMoved = true;
     }
 
+    function onDoubleClick(e: MouseEvent) {
+      const hitDist = Math.hypot(e.clientX - nekoPosX, e.clientY - nekoPosY);
+      if (hitDist <= 44) {
+        isSleepLocked = !isSleepLocked;
+        if (isSleepLocked) {
+          idleAnimation = 'sleeping';
+          idleAnimationFrame = 4;
+          setSprite('sleeping', 0);
+        } else {
+          idleAnimation = null;
+          idleAnimationFrame = 0;
+          idleTime = 2;
+          setSprite('alert', 0);
+        }
+      }
+    }
+
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('dblclick', onDoubleClick);
 
     let lastTimestamp = 0;
     let rafId = 0;
@@ -126,6 +144,12 @@ export function OnekoKitty() {
       if (timestamp - lastTimestamp > 95) {
         lastTimestamp = timestamp;
         frameCount += 1;
+
+        if (isSleepLocked) {
+          setSprite('sleeping', Math.floor(frameCount / 4));
+          rafId = window.requestAnimationFrame(frame);
+          return;
+        }
 
         const diffX = nekoPosX - mousePosX;
         const diffY = nekoPosY - mousePosY;
@@ -188,7 +212,6 @@ export function OnekoKitty() {
             idleTime = Math.min(idleTime, 2) - 1;
           } else {
             idleTime = 0;
-            // Direction from kitty toward mouse (-diffX, -diffY)
             const dir = getDirectionName(-diffX, -diffY, distance);
             setSprite(dir, frameCount);
 
@@ -209,6 +232,7 @@ export function OnekoKitty() {
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('dblclick', onDoubleClick);
       window.cancelAnimationFrame(rafId);
     };
   }, [shouldReduceMotion]);
